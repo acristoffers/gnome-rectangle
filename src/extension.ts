@@ -364,13 +364,11 @@ export default class GnomeRectangle extends Extension {
         const y = a * state.end.y + (1 - a) * state.start.y;
         const width = a * state.end.width + (1 - a) * state.start.width;
         const height = a * state.end.height + (1 - a) * state.start.height;
-        app.move_frame(true, x, y);
-        app.move_resize_frame(true, x, y, width, height);
+        app.move_resize_frame(false, x, y, width, height);
         return a !== 1;
       });
     } else {
-      app.move_frame(true, geometry.x, geometry.y);
-      app.move_resize_frame(true, geometry.x, geometry.y, geometry.width, geometry.height);
+      app.move_resize_frame(false, geometry.x, geometry.y, geometry.width, geometry.height);
     }
   }
 
